@@ -10,11 +10,8 @@ venv/
 .env
 .env.*
 
-# SQLite database
-data/*.db
-data/*.csv
+# Private data and databases
+data/
 
 # Generated files
 *.log
-data/*.pkl
-.env
