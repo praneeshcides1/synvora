@@ -1,0 +1,822 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYNVORA | IT Operations</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>SYNVORA</h2>
+        <p>Intelligent IT Operations</p>
+
+        <nav>
+            <a href="#dashboard" class="active" data-view="dashboard">Dashboard</a>
+            <a href="#monitoring" data-view="monitoring">Monitoring</a>
+            <a href="#incidents" data-view="incidents">Incidents</a>
+            <a href="#insights" data-view="insights">AI Insights</a>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <div>
+                <h1 id="page-title">Operations Dashboard</h1>
+                <p id="page-description">Welcome to your intelligent IT workspace.</p>
+            </div>
+            <span class="status">● SYSTEM ONLINE</span>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="view" id="dashboard">
+            <section class="cards">
+                <div class="card">
+                    <p>System Status</p>
+                    <h2>Operational</h2>
+                </div>
+
+                <div class="card">
+    <p>Active Incidents</p>
+    <h2 id="active-incidents">0</h2>
+</div>
+
+               <div class="card">
+    <p>Services Monitored</p>
+    <h2 id="services-monitored">0</h2>
+</div>
+            </section>
+
+            <section class="panel">
+                <h2>Welcome to SYNVORA</h2>
+                <p>Your unified IT operations intelligence platform.</p>
+            </section>
+        </section>
+
+        <!-- MONITORING -->
+        <section class="view" id="monitoring" hidden>
+            <section class="cards">
+                <div class="card">
+                    <p>System Health</p>
+                    <h2>Healthy</h2>
+                </div>
+            
+<div class="card">
+    <p>CPU Usage</p>
+    <h2 id="cpu-usage">Loading...</h2>
+    <div class="progress-track">
+        <div class="progress-fill" id="cpu-bar"></div>
+        <p id="cpu-status">Checking...</p>
+    </div>
+</div>
+
+<div class="card">
+    <p>Memory Usage</p>
+    <h2 id="memory-usage">Loading...</h2>
+    <div class="progress-track">
+        <div class="progress-fill" id="memory-bar"></div>
+        <p id="memory-status">Checking...</p>
+    </div>
+</div>
+</section>
+
+<section class="panel" id="health-alert">
+    <h2>System Health Alerts</h2>
+  <p id="health-message">Checking system health...</p>
+<p id="health-level">Analyzing system status...</p>
+
+
+
+</section>
+           <section class="panel">
+    <h2>System Monitoring</h2>
+    <p>System performance monitoring workspace.</p>
+    <p>Live system monitoring is active. CPU, memory, and system health metrics are updated automatically.</p>
+</section>
+
+<section class="panel">
+    <h2>CPU Usage Trend</h2>
+    <canvas id="cpuChart"></canvas>
+</section>
+
+<section class="panel">
+    <h2>Memory Usage Trend</h2>
+    <canvas id="memoryChart"></canvas>
+</section>
+<section class="cards">
+    <div class="card">
+        <p>Average CPU Usage</p>
+        <h2 id="average-cpu">0%</h2>
+    </div>
+
+    <div class="card">
+        <p>Average Memory Usage</p>
+        <h2 id="average-memory">0%</h2>
+    </div>
+
+    <div class="card">
+        <p>Peak CPU Usage</p>
+        <h2 id="peak-cpu">0%</h2>
+    </div>
+
+    <div class="card">
+        <p>Peak Memory Usage</p>
+        <h2 id="peak-memory">0%</h2>
+    </div>
+</section>
+<!-- SYSTEM PERFORMANCE SUMMARY -->
+<section class="panel">
+    <h2>System Performance Summary</h2>
+    <p id="performance-summary">
+        Collecting system performance data...
+    </p>
+</section>
+<!-- AI-POWERED RECOMMENDATIONS -->
+<section class="panel">
+    <h2>AI-Powered Recommendations</h2>
+
+    <p id="ai-recommendation">
+        Analyzing system performance...
+    </p>
+</section>
+        </section>
+
+      <!-- INCIDENTS -->
+<section class="view" id="incidents" hidden>
+
+    <section class="cards">
+        <div class="card total-card">
+    <p>Total Incidents</p>
+            <h2 id="total-incidents">0</h2>
+        </div>
+
+     <div class="card high-card">
+            <p>High Severity</p>
+            <h2 id="high-incidents">0</h2>
+        </div>
+
+<div class="card status-card">
+            <p>System Status</p>
+            <h2 id="incident-status">Healthy</h2>
+        </div>
+    </section>
+
+    <section class="panel">
+        <section class="cards">
+
+    <div class="card">
+        <p>High Severity</p>
+        <h2 id="severity-high">0</h2>
+    </div>
+
+    <div class="card">
+        <p>Medium Severity</p>
+        <h2 id="severity-medium">0</h2>
+    </div>
+
+    <div class="card">
+        <p>Low Severity</p>
+        <h2 id="severity-low">0</h2>
+    </div>
+
+</section>
+       <h2>Incident History</h2>
+
+<div class="incident-filters">
+    <button type="button" onclick="filterIncidents('All')">All</button>
+    <button type="button" onclick="filterIncidents('Open')">Open</button>
+    <button type="button" onclick="filterIncidents('Resolved')">Resolved</button>
+</div>
+
+<div id="incident-history">
+    <p>Loading incident records...</p>
+</div>
+    </section>
+
+</section>
+
+        <!-- AI INSIGHTS -->
+<section class="view" id="insights" hidden>
+
+    <section class="panel">
+        <h2>AI Incident Analysis</h2>
+        <p>Analyse incidents and receive explainable risk recommendations.</p>
+
+        <textarea
+            id="incident-description"
+            placeholder="Enter an incident description..."
+            rows="5"
+        ></textarea>
+
+        <button onclick="analyzeIncident()">
+            Analyse Incident
+        </button>
+    </section>
+
+    <section class="panel">
+        <h2>Analysis Results</h2>
+        <button onclick="exportAnalysisReport()">
+    Export Analysis Report
+</button>
+
+        <p>Risk Level: <strong id="risk-level">Waiting for analysis</strong></p>
+        <p>Incident Category: <strong id="incident-category">Not identified</strong></p>
+
+        <p>Explanation:</p>
+        <p id="risk-reason">No analysis available yet.</p>
+        <p>Key Factors:</p>
+<p id="key-factors">No factors available yet.</p>
+
+        <p>Recommended Action:</p>
+        <p id="risk-recommendation">No recommendation available yet.</p>
+    </section>
+    <!-- INCIDENT ANALYSIS HISTORY -->
+<section class="panel">
+    <h2>Incident Analysis History</h2>
+    <button onclick="clearAnalysisHistory()">Clear Analysis History</button>
+
+    <div id="analysis-history">
+        <p>No analysis history available yet.</p>
+    </div>
+</section>
+
+</section>
+
+    </main>
+
+    <script>
+        const links = document.querySelectorAll("nav a");
+        const views = document.querySelectorAll(".view");
+
+        const pageInfo = {
+            dashboard: {
+                title: "Operations Dashboard",
+                description: "Welcome to your intelligent IT workspace."
+            },
+            monitoring: {
+                title: "System Monitoring",
+                description: "Monitor system health and performance."
+            },
+            incidents: {
+                title: "Incident Management",
+                description: "Review and manage detected incidents."
+            },
+            insights: {
+                title: "AI Intelligence Center",
+                description: "Explore intelligent analysis and recommendations."
+            }
+        };
+
+        links.forEach(link => {
+            link.addEventListener("click", function(event) {
+                event.preventDefault();
+
+                const selectedView = this.dataset.view;
+views.forEach(view => {
+    view.hidden = view.id !== selectedView;
+});
+              
+                links.forEach(item => {
+                    item.classList.remove("active");
+                });
+
+                this.classList.add("active");
+
+                document.getElementById("page-title").textContent =
+                    pageInfo[selectedView].title;
+
+                document.getElementById("page-description").textContent =
+                    pageInfo[selectedView].description;
+            });
+        });
+    </script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+    let cpuChart;
+let memoryChart;
+
+const chartLabels = [];
+const cpuHistory = [];
+const memoryHistory = [];
+
+function initializeCharts() {
+    cpuChart = new Chart(
+        document.getElementById("cpuChart"),
+        {
+            type: "line",
+            data: {
+                labels: chartLabels,
+                datasets: [{
+                    label: "CPU Usage (%)",
+                    data: cpuHistory,
+                    borderColor: "#38bdf8",
+                    backgroundColor: "rgba(56, 189, 248, 0.15)",
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        min: 0,
+                        max: 100
+                    }
+                }
+            }
+        }
+    );
+
+    memoryChart = new Chart(
+        document.getElementById("memoryChart"),
+        {
+            type: "line",
+            data: {
+                labels: chartLabels,
+                datasets: [{
+                    label: "Memory Usage (%)",
+                    data: memoryHistory,
+                    borderColor: "#a78bfa",
+                    backgroundColor: "rgba(167, 139, 250, 0.15)",
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        min: 0,
+                        max: 100
+                    }
+                }
+            }
+        }
+    );
+}
+let currentIncidentFilter = "All";
+let analysisHistory = JSON.parse(
+    localStorage.getItem("analysisHistory") || "[]"
+);
+function renderAnalysisHistory() {
+    const historyContainer = document.getElementById("analysis-history");
+
+    if (analysisHistory.length === 0) {
+        historyContainer.innerHTML = "<p>No analysis history available yet.</p>";
+        return;
+    }
+
+    historyContainer.innerHTML = analysisHistory.map((item, index) => `
+        <div class="incident-record">
+            <h3>Analysis ${index + 1}</h3>
+            <p><strong>Risk Level:</strong> ${item.risk}</p>
+            <p><strong>Category:</strong> ${item.category}</p>
+            <p><strong>Description:</strong> ${item.description}</p>
+            <p><strong>Date:</strong> ${item.date}</p>
+        </div>
+    `).join("");
+}
+function clearAnalysisHistory() {
+    analysisHistory = [];
+
+    localStorage.removeItem("analysisHistory");
+
+    renderAnalysisHistory();
+
+    alert("Analysis history cleared successfully.");
+}
+
+function exportAnalysisReport() {
+    if (analysisHistory.length === 0) {
+        alert("No analysis available to export.");
+        return;
+    }
+
+    if (!window.jspdf) {
+        alert("PDF library not loaded. Please refresh the page.");
+        return;
+    }
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    const latest = analysisHistory[0];
+
+    doc.setFontSize(20);
+    doc.text("SYNVORA", 20, 20);
+
+    doc.setFontSize(15);
+    doc.text("INCIDENT ANALYSIS REPORT", 20, 32);
+
+    doc.setFontSize(11);
+    doc.text("Risk Level: " + latest.risk, 20, 48);
+    doc.text("Category: " + latest.category, 20, 58);
+
+    doc.text("Incident Description:", 20, 72);
+
+    const descriptionLines = doc.splitTextToSize(
+        latest.description, 170
+    );
+
+    doc.text(descriptionLines, 20, 82);
+
+    const dateY = 82 + descriptionLines.length * 7 + 10;
+
+    doc.text("Date: " + latest.date, 20, dateY);
+
+    doc.save("SYNVORA_Incident_Report.pdf");
+}
+
+function filterIncidents(filter) {
+    currentIncidentFilter = filter;
+    loadIncidents();
+}
+
+async function loadIncidents() {
+    
+    try {
+        const response = await fetch("/api/incidents");
+
+        if (!response.ok) {
+            throw new Error("Unable to load incidents");
+        }
+
+        const incidents = await response.json();
+
+      const openIncidents = incidents.filter(
+    incident => incident.status === "Open"
+);
+
+const highIncidents = incidents.filter(
+    incident =>
+        incident.severity === "High" &&
+        incident.status === "Open"
+);
+const mediumIncidents = incidents.filter(
+    incident => incident.severity === "Medium"
+);
+
+const lowIncidents = incidents.filter(
+    incident => incident.severity === "Low"
+);
+
+const allHighIncidents = incidents.filter(
+    incident => incident.severity === "High"
+);
+
+document.getElementById("severity-high").textContent =
+    allHighIncidents.length;
+
+document.getElementById("severity-medium").textContent =
+    mediumIncidents.length;
+
+document.getElementById("severity-low").textContent =
+    lowIncidents.length;
+
+document.getElementById("total-incidents").textContent =
+    incidents.length;
+document.getElementById("active-incidents").textContent =
+    openIncidents.length;    
+
+document.getElementById("high-incidents").textContent =
+    highIncidents.length;
+
+document.getElementById("incident-status").textContent =
+    openIncidents.length > 0 ? "Warning" : "Healthy";
+
+        const history = document.getElementById("incident-history");
+
+        if (incidents.length === 0) {
+            history.textContent = "No incidents recorded.";
+            return;
+        }
+
+      history.innerHTML = "";
+
+const visibleIncidents = incidents.filter(incident =>
+    currentIncidentFilter === "All" ||
+    incident.status === currentIncidentFilter
+);
+
+if (visibleIncidents.length === 0) {
+    history.textContent = "No incidents found in this category.";
+    return;
+}
+
+visibleIncidents.forEach(incident => {
+            const item = document.createElement("div");
+            item.className = "incident-record";
+
+            const heading = document.createElement("h3");
+            heading.textContent = incident.incident_type;
+
+           const details = document.createElement("p");
+details.textContent =
+    "Severity: " + incident.severity +
+    " | Status: " + incident.status;
+            const description = document.createElement("p");
+            description.textContent = incident.description;
+
+            const timestamp = document.createElement("p");
+            timestamp.textContent = "Time: " + incident.timestamp;
+const resolveButton = document.createElement("button");
+
+if (incident.status === "Resolved") {
+    resolveButton.textContent = "Resolved";
+    resolveButton.disabled = true;
+} else {
+    resolveButton.textContent = "Resolve Incident";
+    resolveButton.disabled = false;
+}
+details.innerHTML =
+    `Severity: <span class="severity-${incident.severity.toLowerCase()}">${incident.severity}</span>
+    | Status: ${incident.status}`;
+resolveButton.addEventListener("click", async () => {
+    const response = await fetch(
+        `/api/resolve-incident/${incident.id}`,
+        { method: "POST" }
+    );
+
+   if (response.ok) {
+    alert("Incident resolved successfully!");
+    loadIncidents();
+} else {
+    alert("Unable to resolve incident. Please try again.");
+}
+});
+
+item.append(heading, details, description, timestamp, resolveButton);
+            history.appendChild(item);
+        });
+
+    } catch (error) {
+        console.error("Incident loading error:", error);
+    }
+}
+let incidentCurrentlyActive = false;
+function updateProgressBar(barId, value) {
+    const bar = document.getElementById(barId);
+
+    bar.style.width = Math.min(value, 100) + "%";
+
+    bar.classList.remove("moderate", "high");
+
+    if (value >= 80) {
+        bar.classList.add("high");
+    } else if (value >= 60) {
+        bar.classList.add("moderate");
+    }
+}
+
+async function updateSystemStats() {
+    try {
+        const response = await fetch("/api/system-stats");
+
+        if (!response.ok) {
+            throw new Error("Unable to fetch system statistics");
+        }
+
+        const data = await response.json();
+        document.getElementById("services-monitored").textContent =
+    data.services_monitored;
+
+        document.getElementById("cpu-usage").textContent =
+            data.cpu + "%";
+
+        document.getElementById("memory-usage").textContent =
+            data.memory + "%";
+           const cpuStatus = document.getElementById("cpu-status");
+const memoryStatus = document.getElementById("memory-status");
+
+cpuStatus.textContent =
+    data.cpu >= 80 ? "Critical" :
+    data.cpu >= 60 ? "Moderate" : "Healthy";
+
+cpuStatus.style.color =
+    data.cpu >= 80 ? "#ef4444" :
+    data.cpu >= 60 ? "#f59e0b" : "#22c55e";
+
+memoryStatus.textContent =
+    data.memory >= 80 ? "Critical" :
+    data.memory >= 60 ? "Moderate" : "Healthy";
+
+memoryStatus.style.color =
+    data.memory >= 80 ? "#ef4444" :
+    data.memory >= 60 ? "#f59e0b" : "#22c55e";
+
+        const alertMessage =
+            document.getElementById("health-message");
+
+        const healthLevel =
+            document.getElementById("health-level");
+
+        const isHighUsage =
+            data.cpu >= 80 || data.memory >= 80;
+
+        const isModerateUsage =
+            data.cpu >= 60 || data.memory >= 60;
+
+        if (isHighUsage) {
+            alertMessage.textContent =
+                "Warning: High system resource usage detected!";
+
+            healthLevel.textContent = "Critical";
+            healthLevel.style.color = "#ef4444";
+
+        } else if (isModerateUsage) {
+            alertMessage.textContent =
+                "Notice: Moderate system resource usage detected.";
+
+            healthLevel.textContent = "Moderate";
+            healthLevel.style.color = "#f59e0b";
+
+        } else {
+            alertMessage.textContent =
+                "Healthy: System resources are operating normally.";
+
+            healthLevel.textContent = "Healthy";
+           healthLevel.style.color = "#3b82f6";
+        }
+
+        if (isHighUsage && !incidentCurrentlyActive) {
+            const saveResponse = await fetch("/api/save-incident", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    incident_type: "High Resource Usage",
+                    severity: "High",
+                    description: "CPU or memory usage exceeded 80%."
+                })
+            });
+if (saveResponse.ok) {
+    incidentCurrentlyActive = true;
+    alert("High Severity Incident Detected! Please review the Incidents page.");
+}
+}
+
+if (!isHighUsage) {
+            incidentCurrentlyActive = false;
+        }
+
+        updateProgressBar("cpu-bar", data.cpu);
+        updateProgressBar("memory-bar", data.memory);
+        const currentTime = new Date().toLocaleTimeString();
+
+chartLabels.push(currentTime);
+cpuHistory.push(data.cpu);
+memoryHistory.push(data.memory);
+// Calculate performance analytics
+
+const averageCPU =
+    cpuHistory.reduce((sum, value) => sum + value, 0) / cpuHistory.length;
+
+const averageMemory =
+    memoryHistory.reduce((sum, value) => sum + value, 0) / memoryHistory.length;
+
+const peakCPU = Math.max(...cpuHistory);
+const peakMemory = Math.max(...memoryHistory);
+
+document.getElementById("average-cpu").textContent =
+    averageCPU.toFixed(1) + "%";
+
+document.getElementById("average-memory").textContent =
+    averageMemory.toFixed(1) + "%";
+
+document.getElementById("peak-cpu").textContent =
+    peakCPU.toFixed(1) + "%";
+
+document.getElementById("peak-memory").textContent =
+    peakMemory.toFixed(1) + "%";
+    // Generate System Performance Summary
+
+const summary = document.getElementById("performance-summary");
+
+if (data.cpu >= 80 || data.memory >= 80) {
+    summary.textContent =
+        "Critical: High system resource usage detected.";
+
+} else if (data.cpu >= 60 || data.memory >= 60) {
+    summary.textContent =
+        "Moderate: System resources are under increased usage.";
+
+} else {
+    summary.textContent =
+        "Healthy: CPU and memory usage are within normal thresholds.";
+}
+// Generate AI-Powered Recommendations
+
+const recommendation =
+    document.getElementById("ai-recommendation");
+
+if (data.cpu >= 80 || data.memory >= 80) {
+    recommendation.textContent =
+        "High resource usage detected. Review running applications and investigate the resource usage.";
+
+} else if (data.cpu >= 60 || data.memory >= 60) {
+    recommendation.textContent =
+        "Moderate resource usage detected. Monitor system performance and review applications using CPU or memory.";
+
+} else {
+    recommendation.textContent =
+        "System performance is healthy. Continue routine monitoring.";
+}
+if (chartLabels.length > 20) {
+    chartLabels.shift();
+    cpuHistory.shift();
+    memoryHistory.shift();
+}
+
+if (cpuChart && memoryChart) {
+    cpuChart.update();
+    memoryChart.update();
+}
+    } catch (error) {
+        console.error("System monitoring error:", error);
+    }
+}
+function testHighSeverityAlert() {
+    alert("High Severity Incident Detected! Please review the Incidents page.");
+} 
+async function analyzeIncident() {
+    const description = document.getElementById(
+        "incident-description"
+    ).value;
+
+    if (!description.trim()) {
+        alert("Please enter an incident description.");
+        return;
+    }
+
+    try {
+        const response = await fetch("/api/analyze-incident", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                description: description
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.error || "Analysis failed");
+        }
+
+        document.getElementById("risk-level").textContent =
+            result.risk_level;
+            document.getElementById("incident-category").textContent =
+    result.category;
+
+         document.getElementById("risk-reason").textContent =
+            result.reason;
+
+        document.getElementById("risk-recommendation").textContent =
+            result.recommendation;
+            document.getElementById("key-factors").textContent =
+    result.key_factors && result.key_factors.length > 0
+        ? result.key_factors.join(", ")
+        : "No significant factors identified.";
+                // Save this analysis to history
+        analysisHistory.unshift({
+            risk: result.risk_level,
+            category: result.category,
+            description: description,
+            date: new Date().toLocaleString()
+        });
+
+        // Keep only the latest 10 analyses
+        analysisHistory = analysisHistory.slice(0, 10);
+
+        // Save history in the browser
+        localStorage.setItem(
+            "analysisHistory",
+            JSON.stringify(analysisHistory)
+        );
+
+        // Display the history
+        renderAnalysisHistory();
+
+    } catch (error) {
+        alert("Unable to analyse incident. Please try again.");
+        console.error(error);
+    }
+}
+initializeCharts();
+updateSystemStats();
+loadIncidents();
+renderAnalysisHistory();
+
+setInterval(updateSystemStats, 3000);
+setInterval(loadIncidents, 5000);
+
+</script>
+</body>
+</html>

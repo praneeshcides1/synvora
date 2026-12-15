@@ -1,0 +1,1 @@
+console.log("SYNVORA dashboard loaded successfully!");
