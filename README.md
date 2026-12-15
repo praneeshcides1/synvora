@@ -50,3 +50,6 @@ Currently under development.
 ## Author
 
 Created as an intelligent IT operations monitoring project.
+## Dashboard Preview
+
+![SYNVORA Dashboard](dashboard.png)
